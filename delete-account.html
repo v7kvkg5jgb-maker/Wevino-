@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppression de compte – Wevino</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f7f4f0;
+      color: #2c2c2c;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #7b2d3e;
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    header .logo-text {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    header .logo-text span {
+      color: #e8c77a;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 3rem 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      max-width: 560px;
+      width: 100%;
+      padding: 2.5rem 2.5rem 2rem;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      background: #fbeaea;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: #c0392b;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-box {
+      background: #fef9ec;
+      border-left: 4px solid #e8c77a;
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+      font-size: 0.88rem;
+      color: #5a4a20;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+      color: #3d3010;
+    }
+
+    .info-box ul {
+      padding-left: 1.1rem;
+    }
+
+    .info-box ul li {
+      margin-bottom: 0.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: #1a1a1a;
+      background: #fafafa;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #7b2d3e;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.3rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: #7b2d3e;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 0.88rem;
+      color: #444;
+      font-weight: 400;
+      line-height: 1.5;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background: #7b2d3e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.2px;
+    }
+
+    button[type="submit"]:hover {
+      background: #5e2130;
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.99);
+    }
+
+    button[type="submit"]:disabled {
+      background: #b0b0b0;
+      cursor: not-allowed;
+    }
+
+    /* Success state */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 1rem 0 0.5rem;
+    }
+
+    .success-state .success-icon {
+      width: 60px;
+      height: 60px;
+      background: #eafaf1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+
+    .success-state .success-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: #27ae60;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .success-state h2 {
+      font-size: 1.3rem;
+      color: #1a1a1a;
+      margin-bottom: 0.6rem;
+    }
+
+    .success-state p {
+      font-size: 0.93rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Error message */
+    .error-msg {
+      display: none;
+      font-size: 0.85rem;
+      color: #c0392b;
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.82rem;
+      color: #999;
+    }
+
+    footer a {
+      color: #7b2d3e;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 2rem 1.25rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-text">We<span>vino</span></div>
+</header>
+
+<main>
+  <div class="card">
+
+    <!-- Form view -->
+    <div id="form-view">
+      <div class="card-icon">
+        <!-- trash icon -->
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </div>
+
+      <h1>Supprimer mon compte Wevino</h1>
+      <p class="subtitle">
+        Vous pouvez demander la suppression de votre compte et de toutes les données associées en remplissant ce formulaire. Votre demande sera traitée dans un délai de <strong>30 jours</strong>.
+      </p>
+
+      <div class="info-box">
+        <strong>Données qui seront supprimées :</strong>
+        <ul>
+          <li>Votre profil et informations personnelles</li>
+          <li>Vos commandes et historique d'achats</li>
+          <li>Vos préférences et liste de favoris</li>
+          <li>Vos avis et évaluations publiés</li>
+          <li>Toute autre donnée liée à votre compte</li>
+        </ul>
+      </div>
+
+      <form id="deletion-form" novalidate>
+
+        <div class="field">
+          <label for="email">Adresse e-mail du compte *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="votre@email.com"
+            required
+            autocomplete="email"
+          />
+          <p class="error-msg" id="email-error">Veuillez saisir une adresse e-mail valide.</p>
+        </div>
+
+        <div class="field">
+          <label for="reason">Raison de la suppression (optionnel)</label>
+          <select id="reason" name="reason">
+            <option value="">— Choisir une raison —</option>
+            <option value="no_longer_using">Je n'utilise plus l'application</option>
+            <option value="privacy">Raisons de confidentialité</option>
+            <option value="duplicate">J'ai un compte en double</option>
+            <option value="bad_experience">Mauvaise expérience utilisateur</option>
+            <option value="other">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message complémentaire (optionnel)</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Indiquez toute information utile pour le traitement de votre demande…"
+          ></textarea>
+          <p class="field-hint">Ne partagez pas vos informations bancaires ou mot de passe dans ce champ.</p>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="confirm" name="confirm" required />
+          <label for="confirm">
+            Je comprends que la suppression de mon compte est <strong>irréversible</strong> et que toutes mes données seront définitivement effacées.
+          </label>
+        </div>
+        <p class="error-msg" id="confirm-error">Veuillez cocher cette case pour confirmer.</p>
+
+        <button type="submit" id="submit-btn">Envoyer la demande de suppression</button>
+
+      </form>
+    </div>
+
+    <!-- Success view -->
+    <div class="success-state" id="success-view">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Demande envoyée</h2>
+      <p>
+        Nous avons bien reçu votre demande de suppression de compte.<br />
+        Vous recevrez un e-mail de confirmation à <strong id="confirmed-email"></strong>.<br /><br />
+        Votre compte et vos données seront supprimés dans un délai de <strong>30 jours</strong>.
+        Pour toute question, contactez-nous à
+        <a href="mailto:privacy@techsup.ch">privacy@techsup.ch</a>.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  &copy; <span id="year"></span> Wevino &mdash; Exploité par <a href="https://techsup.ch" target="_blank" rel="noopener">TechSup.ch</a>
+  &nbsp;|&nbsp; <a href="mailto:privacy@techsup.ch">privacy@techsup.ch</a>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('deletion-form');
+  const emailInput = document.getElementById('email');
+  const confirmCheckbox = document.getElementById('confirm');
+  const submitBtn = document.getElementById('submit-btn');
+  const emailError = document.getElementById('email-error');
+  const confirmError = document.getElementById('confirm-error');
+
+  function validateEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function showError(el, show) {
+    el.style.display = show ? 'block' : 'none';
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    if (!validateEmail(emailInput.value.trim())) {
+      showError(emailError, true);
+      emailInput.focus();
+      valid = false;
+    } else {
+      showError(emailError, false);
+    }
+
+    if (!confirmCheckbox.checked) {
+      showError(confirmError, true);
+      if (valid) confirmCheckbox.focus();
+      valid = false;
+    } else {
+      showError(confirmError, false);
+    }
+
+    if (!valid) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours…';
+
+    // Build payload
+    const payload = {
+      email: emailInput.value.trim(),
+      reason: document.getElementById('reason').value,
+      message: document.getElementById('message').value.trim(),
+      requestedAt: new Date().toISOString(),
+    };
+
+    try {
+      // Replace the URL below with your actual backend endpoint or form handler.
+      // The form will POST JSON to that endpoint.
+      const response = await fetch('https://techsup.ch/api/wevino/delete-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error('Server error');
+
+      showSuccess(payload.email);
+    } catch (err) {
+      // Fallback: open default email client pre-filled with the request
+      const subject = encodeURIComponent('Demande de suppression de compte Wevino');
+      const body = encodeURIComponent(
+        `Adresse e-mail du compte : ${payload.email}\n` +
+        `Raison : ${payload.reason || 'Non précisée'}\n` +
+        `Message : ${payload.message || 'Aucun'}\n` +
+        `Date de la demande : ${payload.requestedAt}`
+      );
+      window.location.href = `mailto:privacy@techsup.ch?subject=${subject}&body=${body}`;
+
+      showSuccess(payload.email);
+    }
+  });
+
+  function showSuccess(email) {
+    document.getElementById('form-view').style.display = 'none';
+    const successView = document.getElementById('success-view');
+    successView.style.display = 'block';
+    document.getElementById('confirmed-email').textContent = email;
+  }
+
+  // Live validation
+  emailInput.addEventListener('input', function () {
+    if (emailError.style.display === 'block' && validateEmail(this.value.trim())) {
+      showError(emailError, false);
+    }
+  });
+
+  confirmCheckbox.addEventListener('change', function () {
+    if (confirmError.style.display === 'block' && this.checked) {
+      showError(confirmError, false);
+    }
+  });
+</script>
+
+</body>
+</html>
