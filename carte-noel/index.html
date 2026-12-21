@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joyeux Noël — Les Carroz d'Arâches</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">Carte de vœux</p>
+    <h1>Une table au soleil, aux Carroz</h1>
+    <p class="lead">Ouvrez la carte, puis imprimez-la si vous souhaitez l’offrir.</p>
+
+    <div class="stage">
+      <article class="card" id="card" aria-live="polite">
+        <section class="face front" id="front" aria-label="Recto de la carte">
+          <div class="front-art">
+            <img
+              src="images/terrasse-famille.jpg"
+              width="1152"
+              height="864"
+              alt="Deux couples et quatre enfants, skieurs, déjeunent en famille sur une terrasse ensoleillée aux Carroz d'Arâches, skis contre le chalet et montagnes enneigées."
+            >
+          </div>
+          <div class="front-band">
+            <p class="place">Les Carroz d'Arâches · Haute-Savoie</p>
+            <h2>Joyeux Noël</h2>
+            <p class="wish">Et une belle année, au soleil des pistes.</p>
+          </div>
+        </section>
+
+        <section class="face inside" id="inside" hidden aria-label="Intérieur de la carte">
+          <div class="inside-grid">
+            <div class="inside-note">
+              <p class="place">Depuis la terrasse</p>
+              <p>Le soleil est resté sur la table.</p>
+              <p>Les skis sont posés contre le chalet, la fondue fume au milieu, et la famille est au complet : deux couples, quatre enfants, les joues roses et le temps qui ralentit.</p>
+            </div>
+            <div class="inside-message">
+              <p>Chers vous,</p>
+              <p>Que ce Noël vous offre la même chose qu’une journée aux Carroz : de la lumière, une table où l’on se serre, et des rires plus hauts que les sommets.</p>
+              <p>Joyeuses fêtes, et une très belle année.</p>
+              <p class="signature">Avec toute notre affection</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="toggle" aria-controls="card" aria-expanded="false">Ouvrir la carte</button>
+      <button type="button" class="btn" id="print">Imprimer</button>
+    </div>
+  </main>
+
+  <div class="print-sheet" aria-hidden="true">
+    <section class="print-page">
+      <img src="images/terrasse-famille.jpg" alt="">
+      <div>
+        <p>Les Carroz d'Arâches · Haute-Savoie</p>
+        <h2>Joyeux Noël</h2>
+        <p>Et une belle année, au soleil des pistes.</p>
+      </div>
+    </section>
+    <section class="print-page inside-print">
+      <p>Le soleil est resté sur la table. Les skis sont posés contre le chalet, la fondue fume au milieu, et la famille est au complet : deux couples, quatre enfants.</p>
+      <p>Que ce Noël vous offre de la lumière, une table où l’on se serre, et des rires plus hauts que les sommets. Joyeuses fêtes, et une très belle année.</p>
+    </section>
+  </div>
+
+  <script src="carte.js"></script>
+</body>
+</html>
